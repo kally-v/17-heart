@@ -1,4 +1,4 @@
-17 ♡ — Android install package
+17 ♡ — Android install package (v31)
 
 This package keeps the existing dashboard design. PWA support has been added so Chrome can offer installation when the site is hosted over HTTPS.
 
@@ -13,7 +13,7 @@ The dashboard's tracker/journal data is stored in the visitor's browser local st
 
 GitHub Pages setup:
 1. Create a new repository on GitHub. For GitHub Pages on a free personal account, make it Public.
-2. Upload all five files from this folder to the repository's top level (root).
+2. Upload all six files from this folder to the repository's top level (root).
 3. Open the repository's Settings → Pages.
 4. Under Build and deployment, choose Deploy from a branch; select main and /(root), then Save.
 5. Wait for the published URL to appear on the Pages settings screen.
