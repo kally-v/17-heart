@@ -1,4 +1,4 @@
-17 ♡ — Android install package (v31)
+17 ♡ — Android install package (v40)
 
 This package keeps the existing dashboard design. PWA support has been added so Chrome can offer installation when the site is hosted over HTTPS.
 

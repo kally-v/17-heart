@@ -78,7 +78,7 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
 
 
 .analytics-card{margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--paper)}.analytics-card h2{margin:0 0 4px}.analytics-card>p,.portfolio-heading p{font-size:12px;color:var(--muted);margin:0 0 12px}.analytics-bars{display:grid;gap:11px}.analytics-bar{display:grid;grid-template-columns:minmax(88px,135px) 1fr 48px;gap:9px;align-items:center;font-size:11px}.analytics-track{height:9px;border-radius:99px;background:var(--pale);overflow:hidden}.analytics-fill{height:100%;border-radius:99px;background:var(--accent)}.analytics-note{font-size:11px;color:var(--muted);line-height:1.7;margin:18px 0}.portfolio-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0 12px}.portfolio-heading h2{margin:0}.portfolio-picker{margin:15px 0;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--paper)}.portfolio-picker h3{margin:0 0 4px}.portfolio-picker p{font-size:12px;color:var(--muted)}.portfolio-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}.portfolio-choice{border:1px solid var(--line);padding:5px;background:var(--bg);border-radius:12px;color:var(--ink)}.portfolio-choice img{width:100%;height:105px;object-fit:cover;border-radius:8px}.portfolio-choice span{display:block;font-size:10px;padding:5px}.portfolio-card{position:relative}.portfolio-card .remove-feature{margin:0 10px 10px;padding:6px 9px;font-size:10px;background:transparent;color:var(--muted);border:1px solid var(--line)}
-.bottom-app-nav{grid-template-columns:repeat(5,1fr);width:min(520px,calc(100% - 20px));gap:3px;padding:7px 6px}.bottom-nav-link{font-size:9px;padding:5px 2px}.bottom-nav-icon{font-size:18px}
+.bottom-app-nav{grid-template-columns:repeat(4,1fr);width:min(520px,calc(100% - 20px));gap:3px;padding:7px 6px}.bottom-nav-link{font-size:9px;padding:5px 2px}.bottom-nav-icon{font-size:18px}
 
 </style>
 </head>
@@ -92,13 +92,12 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
 
 <main id="view-home" class="home view active">
   <small>MY SENIOR YEAR · 2026—2027</small>
-  <h1>A year to grow<br><i>with intention.</i></h1>
+  <h1 id="home-greeting">A year to grow<br><i>with intention.</i></h1>
   <p class="lead">Two goals. A little progress at a time. This is my space to keep showing up.</p>
   <div class="cards">
     <a class="card green" href="#academics" data-view="academics"><small>01 / GOAL ↗</small><div class="symbol">✳</div><h2>Study with<br>intention</h2><p>Build strong foundations, stay consistent, and prepare for the next chapter.</p><b>Explore academics →</b></a>
     <a class="card sand" href="#fashion" data-view="fashion"><small>02 / GOAL ↗</small><div class="symbol">✎</div><h2>Learn to<br>design</h2><p>Develop my eye, practice the fundamentals, and bring ideas to life.</p><b>Enter fashion studio →</b></a>
-  </div>
-  <footer>Made for the year ahead. <span>2026—2027 · ♡</span></footer>
+  </div><footer>Made for the year ahead. <span>2026—2027 · ♡</span></footer>
 </main>
 
 <main id="view-academics" class="page view">
@@ -115,6 +114,7 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
   <small>GOAL 02 · FASHION DESIGN</small>
   <h1>Learn to<br><i>design.</i></h1>
   <p class="lead">A creative skill, built patiently through observation and practice.</p>
+  <section class="visual-library-launch"><div class="visual-launch-art"><span>♡</span><span>✎</span><span>✿</span></div><div><small>YOUR SELECTED WORK</small><h2>Fashion portfolio</h2><p>Showcase your favorite sketches and finished designs.</p><a class="button" href="#portfolio" data-view="portfolio">Open fashion portfolio ↗</a></div></section>
   <div class="practice"><b>MAIN PRACTICE DAYS · Saturday + Sunday</b><p>Weekday mini-practice is optional. Keep weekends for focused learning and experimenting.</p></div>
   <h2>Six areas to explore.</h2>
   <div class="areas">
@@ -156,6 +156,8 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
   <div class="backup"><span>Progress is saved in this browser.</span><button id="exportf">Export backup ↓</button><label class="file-picker">↑ Choose backup file<input type="file" id="importf" accept=".json,application/json"></label></div>
   <a class="button" href="#fashion" data-view="fashion">← Back to Fashion Studio</a>
 </main>
+
+
 
 <main id="view-analytics" class="page view">
   <small>ACADEMICS · OVERVIEW</small><h1>Academic <i>analytics.</i></h1>
@@ -274,15 +276,17 @@ $('export').onclick=()=>{D.calendarEvents=events;backup('17-academic-backup.json
   <a href="#academics" data-view="academics" class="bottom-nav-link" aria-label="Academics"><span class="bottom-nav-icon">▤</span><span>Academics</span></a>
   <a href="#fashion" data-view="fashion" class="bottom-nav-link" aria-label="Fashion"><span class="bottom-nav-icon">✿</span><span>Fashion</span></a>
   <a href="#analytics" data-view="analytics" class="bottom-nav-link" aria-label="Analytics"><span class="bottom-nav-icon">◫</span><span>Analytics</span></a>
-  <a href="#portfolio" data-view="portfolio" class="bottom-nav-link" aria-label="Portfolio"><span class="bottom-nav-icon">▧</span><span>Portfolio</span></a>
+  
 </nav>
+
+
 
 <script>
 /* One-file navigation. The existing page styles and tracker logic are retained. */
 (function(){
   function showView(name){
     document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));
-    document.querySelectorAll('.bottom-nav-link').forEach(a=>{const target=a.dataset.view;const active=(target===name)||(target==='academics'&&name==='academic-tracker')||(target==='fashion'&&(name==='fashion-tracker'||name==='fashion-library'))||(target==='analytics'&&name==='analytics')||(target==='portfolio'&&name==='portfolio');a.classList.toggle('active',active)});
+    document.querySelectorAll('.bottom-nav-link').forEach(a=>{const target=a.dataset.view;const active=(target===name)||(target==='academics'&&name==='academic-tracker')||(target==='fashion'&&(name==='fashion-tracker'||name==='fashion-library'))||(target==='analytics'&&name==='analytics')||(target==='fashion'&&name==='portfolio');a.classList.toggle('active',active)});
     
     window.scrollTo(0,0);
     if(location.hash!=='#'+name) history.replaceState(null,'','#'+name);
